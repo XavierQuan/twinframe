@@ -1,0 +1,5 @@
+#!/bin/sh
+# The engine's entry point. See docs/ENGINE_CONTROL.md.
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+export PYTHONPATH="$HERE"
+exec "$HERE/.venv/bin/python" -W ignore -m dupelim.cli "$@"

@@ -1,0 +1,22 @@
+# Builds the app and runs the checks that need no videos: the app's self-test and the engine's unit checks.
+# The end-to-end tests (tests/run_all.sh) render a test library and run the real engine; run them on a Mac.
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: brew install chromaprint uv xcodegen
+      - name: Engine environment
+        working-directory: lab
+        run: uv sync --extra ml --python 3.12
+      - name: Engine unit checks
+        run: lab/.venv/bin/python tests/engine_units.py
+      - name: Build the app
+        run: tests/build.sh
+      - name: App self-test
+        run: App/build/Build/Products/Debug/Twinframe.app/Contents/MacOS/Twinframe --selftest
