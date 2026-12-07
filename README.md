@@ -4,7 +4,7 @@ Finds duplicate videos in a large library on a Mac, including copies that are no
 
 It only reads your library until you choose files to remove. Removing moves them to a quarantine folder inside the library, from where you can put them back; deleting for good is a separate step.
 
-<!-- TIP-LINK -->
+Twinframe is free. If it saved you some disk space and you'd like to say thanks, you can [buy me a coffee](https://buymeacoffee.com/riskxq).
 
 ## How it decides
 
